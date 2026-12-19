@@ -1,0 +1,64 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: life-comeback-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: life_comeback
+      MYSQL_USER: life
+      MYSQL_PASSWORD: life123456
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - life_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: life-comeback-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - life_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    container_name: life-comeback-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: default
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: life_comeback
+      MYSQL_USER: life
+      MYSQL_PASSWORD: life123456
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      GAME_TICK_SECONDS: 60
+      GAME_TOKEN_SECRET: change-me-in-production-please
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  life_mysql_data:
+  life_redis_data:

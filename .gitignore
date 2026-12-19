@@ -1,0 +1,28 @@
+# Java / Maven
+backend/target/
+*.class
+*.log
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# Runtime data
+backend/data/
+*.h2.db
+*.mv.db
+*.trace.db
+
+# OS
+.DS_Store
+Thumbs.db
+# Local evidence / temp files (not part of source)
+device_*.png
+ui.xml
+e2e_result.txt
+ws_test_result.txt
+开发文档+技术栈.docx

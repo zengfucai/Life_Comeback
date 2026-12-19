@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:lifetest;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  quartz:
+    auto-startup: false
+
+game:
+  tick-seconds: 3600
+  dev-actions-enabled: true
+  seed:
+    npc-count: 60
+    companies-per-industry: 1
+    properties-per-real-estate: 10
+  casino:
+    npc-gamble-probability: 0.05
+
+logging:
+  level:
+    com.lifecomeback: WARN
